@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Film Project Page</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #ffffff; /* pure white */
+    }
+    body {
+      display: grid;
+      place-items: center; /* centers both horizontally and vertically */
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: #000;
+      overflow: hidden; /* prevents any scrollbars */
+      cursor: default;
+    }
+    .wrap { text-align: center; }
+    .sombrero { width: min(40vw, 260px); height: auto; display: block; margin: 0 auto; }
+    h1 { margin: 18px 0 0; font-size: clamp(28px, 6vw, 56px); font-weight: 700; letter-spacing: 0.02em; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Inline sombrero SVG so no internet is required -->
+    <svg class="sombrero" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" aria-label="Sombrero illustration" role="img">
+      <!-- brim -->
+      <ellipse cx="150" cy="120" rx="120" ry="28" fill="#D4A373"/>
+      <!-- crown -->
+      <path d="M150 30 C140 30 120 70 110 100 L190 100 C180 70 160 30 150 30Z" fill="#E9C46A"/>
+      <!-- band -->
+      <rect x="120" y="95" width="60" height="12" fill="#2A9D8F"/>
+      <!-- decorative stitches -->
+      <g fill="#E76F51">
+        <circle cx="130" cy="101" r="2"/>
+        <circle cx="140" cy="101" r="2"/>
+        <circle cx="150" cy="101" r="2"/>
+        <circle cx="160" cy="101" r="2"/>
+        <circle cx="170" cy="101" r="2"/>
+      </g>
+      <!-- soft shadow -->
+      <ellipse cx="150" cy="135" rx="90" ry="12" fill="rgba(0,0,0,0.08)"/>
+    </svg>
+
+    <h1 id="title">spic</h1>
+  </main>
+
+  <script>
+    // Click anywhere on the page to request fullscreen (optional for filming)
+    document.addEventListener('click', () => {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    });
+    // Quick helper: change the on-screen word from the browser console
+    // Example: document.getElementById('title').textContent = 'hello';
+  </script>
+</body>
+</html>
